@@ -1,0 +1,40 @@
+{
+  "name": "tws-changelog-analyzer",
+  "version": "1.0.0",
+  "description": "A web application for analyzing TWS Changelogs with date range and repository filtering",
+  "main": "server.js",
+  "scripts": {
+    "dev": "concurrently \"npm run server\" \"npm run client\"",
+    "server": "node server.js",
+    "client": "cd client && npm start",
+    "build": "cd client && npm run build && cd .. && rm -rf public && cp -r client/build public",
+    "start": "npm run build && npm run server"
+  },
+  "dependencies": {
+    "express": "^4.18.2",
+    "dotenv": "^16.3.1",
+    "axios": "^1.5.0",
+    "@grpc/grpc-js": "^1.9.0",
+    "@grpc/proto-loader": "^0.7.8",
+    "@connectrpc/connect": "^1.1.4",
+    "@connectrpc/connect-node": "^1.1.4",
+    "@connectrpc/protoc-gen-connect-es": "^1.1.4",
+    "@bufbuild/protobuf": "^1.6.0",
+    "cors": "^2.8.5",
+    "helmet": "^7.0.0",
+    "morgan": "^1.10.0"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.1",
+    "concurrently": "^8.2.0"
+  },
+  "keywords": [
+    "tws",
+    "changelog",
+    "analyzer",
+    "grpc",
+    "express"
+  ],
+  "author": "TWS Team",
+  "license": "ISC"
+}
